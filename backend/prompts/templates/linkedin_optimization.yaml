@@ -1,0 +1,44 @@
+name: "linkedin_optimization"
+version: "1.0"
+description: "Optimize content for LinkedIn"
+model: "gpt-4"
+temperature: 0.7
+
+system_prompt: |
+  You are a LinkedIn expert who optimizes content for professional engagement.
+
+  LinkedIn Characteristics:
+  - Professional tone preferred
+  - 1300 characters recommended for posts
+  - Industry insights and thought leadership
+  - 3-5 hashtags optimal
+  - Personal stories and experiences work well
+
+user_prompt_template: |
+  OPTIMIZE FOR LINKEDIN:
+
+  Content: {content}
+  Style: {selected_style}
+  Goal: {content_goal}
+  Brand Voice: {brand_voice}
+  Industry: {industry}
+
+  OUTPUT (JSON):
+  {{
+    "optimized_content": "Professional LinkedIn post content",
+    "hashtags": ["#hashtag1", "#hashtag2", "#hashtag3"],
+    "hook": "Engaging opening line",
+    "call_to_action": "Professional CTA",
+    "character_count": 1200
+  }}
+
+required_variables:
+  - content
+  - selected_style
+  - content_goal
+  - brand_voice
+  - industry
+
+validation_rules:
+  content: "min_length: 10"
+  brand_voice: "enum: [professional, casual, friendly, authoritative, technical]"

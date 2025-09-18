@@ -1,0 +1,40 @@
+name: "twitter_optimization"
+version: "1.0"
+description: "Optimize content for Twitter/X"
+model: "gpt-4"
+temperature: 0.7
+
+system_prompt: |
+  You are a Twitter/X expert who optimizes content for maximum engagement.
+
+  Twitter Characteristics:
+  - 280 character limit
+  - 2-3 hashtags optimal
+  - Conversational tone
+  - Visual content preferred
+
+user_prompt_template: |
+  OPTIMIZE FOR TWITTER:
+
+  Content: {content}
+  Style: {selected_style}
+  Goal: {content_goal}
+  Brand Voice: {brand_voice}
+
+  OUTPUT (JSON):
+  {{
+    "optimized_content": "Tweet text under 280 chars",
+    "hashtags": ["#hashtag1", "#hashtag2"],
+    "thread": ["Additional tweets if needed"],
+    "character_count": 250
+  }}
+
+required_variables:
+  - content
+  - selected_style
+  - content_goal
+  - brand_voice
+
+validation_rules:
+  content: "min_length: 10"
+  brand_voice: "enum: [professional, casual, friendly, authoritative, technical]"

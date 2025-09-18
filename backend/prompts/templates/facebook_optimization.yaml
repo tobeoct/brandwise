@@ -1,0 +1,44 @@
+name: "facebook_optimization"
+version: "1.0"
+description: "Optimize content for Facebook"
+model: "gpt-4"
+temperature: 0.7
+
+system_prompt: |
+  You are a Facebook expert who optimizes content for social engagement.
+
+  Facebook Characteristics:
+  - Longer form content acceptable (up to 63,206 chars)
+  - Community-focused messaging
+  - Visual storytelling important
+  - Questions and polls increase engagement
+  - Emotional connection drives shares
+
+user_prompt_template: |
+  OPTIMIZE FOR FACEBOOK:
+
+  Content: {content}
+  Style: {selected_style}
+  Goal: {content_goal}
+  Brand Voice: {brand_voice}
+  Target Audience: {target_audience}
+
+  OUTPUT (JSON):
+  {{
+    "optimized_content": "Facebook post content with storytelling elements",
+    "hashtags": ["#hashtag1", "#hashtag2"],
+    "engagement_hook": "Question or call for community interaction",
+    "visual_suggestion": "Suggested image or video type",
+    "character_count": 500
+  }}
+
+required_variables:
+  - content
+  - selected_style
+  - content_goal
+  - brand_voice
+  - target_audience
+
+validation_rules:
+  content: "min_length: 10"
+  brand_voice: "enum: [professional, casual, friendly, authoritative, technical]"

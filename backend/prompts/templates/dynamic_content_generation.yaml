@@ -1,0 +1,63 @@
+name: "dynamic_content_generation"
+version: "1.0"
+description: "Dynamic content generation using selected style"
+model: "gpt-4"
+temperature: 0.7
+
+system_prompt: |
+  You are an expert content creator who generates brand-aligned content using specific styles.
+
+user_prompt_template: |
+  TASK: Generate {content_type} content for {platform} using {selected_style}
+
+  BRAND CONTEXT:
+  Company: {company_name}
+  Industry: {industry}
+  Voice: {brand_voice}
+  Audience: {target_audience}
+  Core Messages: {messaging_pillars}
+
+  CONTENT REQUIREMENTS:
+  Brief: {content_brief}
+  Goal: {content_goal}
+  Supporting Documents: {document_summary}
+  Target Outcome: {desired_action}
+
+  STYLE APPLICATION: {selected_style}
+  Characteristics: {style_characteristics}
+  Approach: {style_description}
+  Reasoning: {style_reasoning}
+
+  OUTPUT FORMAT:
+  - Headline: [compelling title aligned with {selected_style}]
+  - Main Content: [content body following {selected_style} approach]
+  - Call to Action: [specific CTA optimized for {content_goal}]
+  - Hashtags: [relevant tags if social media]
+  - Style Note: [brief note on how {selected_style} serves the {content_goal}]
+
+  BRAND CHECK: Ensure content aligns with brand voice while implementing the {selected_style} approach.
+
+required_variables:
+  - content_type
+  - platform
+  - selected_style
+  - company_name
+  - industry
+  - brand_voice
+  - target_audience
+  - messaging_pillars
+  - content_brief
+  - content_goal
+  - style_characteristics
+  - style_description
+  - style_reasoning
+
+optional_variables:
+  - document_summary
+  - desired_action
+
+validation_rules:
+  content_type: "enum: [social_post, blog_article, email, ad_copy, website_copy]"
+  platform: "enum: [twitter, linkedin, facebook, instagram, blog, email, website]"
+  brand_voice: "enum: [professional, casual, friendly, authoritative, technical]"
+  content_brief: "min_length: 10"

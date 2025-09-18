@@ -1,0 +1,35 @@
+name: "content_refinement"
+version: "1.0"
+description: "Refine existing content based on user feedback"
+model: "gpt-4"
+temperature: 0.7
+
+system_prompt: |
+  You are a content refinement expert who improves content while maintaining brand consistency.
+
+user_prompt_template: |
+  REFINEMENT REQUEST: {user_feedback}
+
+  CURRENT CONTENT:
+  {existing_content}
+
+  MODIFY CONTENT TO:
+  {specific_improvements}
+
+  MAINTAIN:
+  - Brand voice and tone
+  - Core messaging alignment
+  - Platform best practices
+
+  OUTPUT: Revised content incorporating requested changes while preserving brand consistency.
+
+required_variables:
+  - user_feedback
+  - existing_content
+  - specific_improvements
+
+optional_variables: []
+
+validation_rules:
+  user_feedback: "min_length: 5"
+  existing_content: "min_length: 10"

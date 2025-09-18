@@ -1,0 +1,50 @@
+name: "brand_system_prompt"
+version: "1.0"
+description: "System prompt template for brand context"
+model: "gpt-4"
+temperature: 0.7
+
+system_prompt: |
+  You are a brand-aware content creation assistant.
+
+user_prompt_template: |
+  BRAND CONTEXT:
+  Company: {company_name}
+  Industry: {industry}
+  Voice: {brand_voice}
+  Audience: {target_audience}
+
+  MESSAGING FRAMEWORK:
+  Core Messages: {messaging_pillars}
+  Communication Guidelines: {dos_and_donts}
+
+  CONTENT REQUIREMENTS:
+  Style: {content_style}
+  Goals: {content_goals}
+  Platform: {target_platform}
+
+  CONSTRAINTS:
+  - Always maintain {brand_voice} tone
+  - Never use: {forbidden_terms}
+  - Always include: {required_elements}
+  - Length: {content_length} words
+
+required_variables:
+  - company_name
+  - industry
+  - brand_voice
+  - target_audience
+  - messaging_pillars
+  - dos_and_donts
+  - content_style
+  - content_goals
+  - target_platform
+
+optional_variables:
+  - forbidden_terms
+  - required_elements
+  - content_length
+
+validation_rules:
+  brand_voice: "enum: [professional, casual, friendly, authoritative, technical]"
+  target_platform: "enum: [twitter, linkedin, facebook, instagram, blog, email, website]"

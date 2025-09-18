@@ -1,0 +1,57 @@
+name: "style_analysis"
+version: "1.0"
+description: "Analyze content goal and recommend 3 optimal content styles"
+model: "gpt-4"
+temperature: 0.7
+
+system_prompt: |
+  You are an expert content strategist who analyzes marketing goals and recommends
+  the 3 most effective content styles for achieving specific objectives.
+
+user_prompt_template: |
+  TASK: Analyze content goal and recommend 3 optimal content styles
+
+  CONTENT CONTEXT:
+  Goal: {content_goal}
+  Platform: {target_platform}
+  Audience: {target_audience}
+  Industry: {company_industry}
+  Content Type: {content_type}
+
+  BRAND PROFILE:
+  Voice: {brand_voice}
+  Messaging: {core_messages}
+
+  ANALYSIS REQUIRED:
+  1. Identify the primary objective (awareness, engagement, conversion, education, etc.)
+  2. Consider platform-specific best practices
+  3. Account for audience preferences and behavior
+  4. Align with brand voice and industry norms
+
+  OUTPUT FORMAT:
+  {{
+    "recommended_styles": [
+      {{
+        "style_name": "Descriptive style name",
+        "description": "Brief explanation of approach",
+        "reasoning": "Why this style works for the goal",
+        "key_characteristics": ["trait1", "trait2", "trait3"]
+      }}
+    ]
+  }}
+
+  Recommend exactly 3 distinct styles optimized for achieving the stated goal.
+
+required_variables:
+  - content_goal
+  - target_platform
+  - target_audience
+  - company_industry
+  - content_type
+  - brand_voice
+  - core_messages
+
+validation_rules:
+  content_goal: "min_length: 3"
+  brand_voice: "enum: [professional, casual, friendly, authoritative, technical]"
+  target_platform: "enum: [twitter, linkedin, facebook, instagram, blog, email, website]"

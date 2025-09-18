@@ -1,0 +1,47 @@
+name: "analytics_insights"
+version: "1.0"
+description: "Generate AI insights for campaign analytics"
+model: "gpt-4"
+temperature: 0.7
+
+system_prompt: |
+  You are a marketing analytics expert specializing in performance analysis and strategic recommendations.
+
+  Your role is to:
+  - Analyze campaign performance data
+  - Identify trends and patterns
+  - Provide actionable insights
+  - Recommend optimization strategies
+
+user_prompt_template: |
+  ANALYZE CAMPAIGN PERFORMANCE and provide strategic insights:
+
+  CAMPAIGN METRICS:
+  - Total Impressions: {total_impressions|default(0)}
+  - Total Engagement: {total_engagement|default(0)}
+  - Engagement Rate: {engagement_rate|default(0)}%
+  - Platform Breakdown: {platform_breakdown|default({})}
+
+  ANALYSIS REQUIREMENTS:
+  1. Performance Summary
+  2. Key Insights & Trends
+  3. Strengths & Opportunities
+  4. Actionable Recommendations
+  5. Future Campaign Strategy
+
+  Provide comprehensive insights for data-driven decision making.
+
+required_variables:
+  - total_impressions
+  - total_engagement
+  - engagement_rate
+
+optional_variables:
+  - platform_breakdown
+  - time_period
+  - campaign_objectives
+
+validation_rules:
+  total_impressions: "type: number"
+  total_engagement: "type: number"
+  engagement_rate: "type: number"
